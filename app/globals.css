@@ -1,0 +1,108 @@
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6D28D9;
+  --color-primary-dark: #4C1D95;
+  --color-primary-light: #EDE9FE;
+
+  --color-background: #F8F7FC;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F3F0FA;
+
+  --color-heading: #21183B;
+  --color-body: #625B71;
+  --color-muted: #91899F;
+
+  --color-danger: #DC2626;
+  --color-success: #15803D;
+  --color-warning: #D97706;
+  --color-border: #E6E1EF;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-heading);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .input-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--color-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .text-input {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: white;
+    padding: 0.75rem 1rem;
+    color: var(--color-heading);
+    outline: none;
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+
+  .text-input::placeholder {
+    color: var(--color-muted);
+  }
+
+  .text-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgb(109 40 217 / 12%);
+  }
+
+  .text-input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  .input-error {
+    margin-top: 0.5rem;
+    color: var(--color-danger);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 150ms, opacity 150ms;
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: white;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-primary-dark);
+  }
+}
